@@ -1,0 +1,41 @@
+﻿@page
+@model Assignment_1.Pages.Orders.IndexModel
+@using Assignment_1.Models
+
+<h2>All Orders</h2>
+
+<form method="get">
+    <label>Filter by Menu Item:</label>
+    <select asp-for="FilterMenuItem" asp-items="Html.GetEnumSelectList<MenuItem>()">
+        <option value="">All</option>
+    </select>
+
+    <button type="submit">Filter</button>
+</form>
+
+<table class="table">
+    <thread>
+        <tr>
+            <th>Customer Name</th>
+            <th>Menu Item</th>
+            <th>Quantity</th>
+            <th>Price Per</th>
+            <th>Total Price</th>
+            <th>Order Date</th>
+        </tr>
+    </thread>
+    <tbody>
+        @foreach (var order in Model.Orders)
+        {
+            <tr>
+                <td>@order.CustomerName</td>
+                <td>@order.MenuItem</td>
+                <td>@order.Quantity</td>
+                <td>@order.PricePerUnit</td>
+                <td>@order.TotalPrice</td>
+                <td>@order.OrderDate</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
