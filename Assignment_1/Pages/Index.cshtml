@@ -1,10 +1,47 @@
-﻿@page
-@model IndexModel
+@page
+@model Assignment_1.Pages.IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="hero-section text-center text-white py-5 mb-5">
+    <h1 class="display-4 fw-bold">&#9881; MD Auto Shop</h1>
+    <p class="lead">Your one-stop destination for quality auto parts and professional services.</p>
+    <div class="d-flex justify-content-center gap-3 mt-4">
+        <a asp-page="/Products/Index" class="btn btn-light btn-lg px-4">Shop Products</a>
+        <a asp-page="/Services/Index" class="btn btn-outline-light btn-lg px-4">Book a Service</a>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card h-100 text-center p-3 border-0 shadow-sm">
+            <div class="card-body">
+                <div class="fs-1 mb-3">&#128296;</div>
+                <h5 class="card-title">Quality Parts</h5>
+                <p class="card-text text-muted">Browse our wide selection of genuine and aftermarket auto parts for all makes and models.</p>
+                <a asp-page="/Products/Index" class="btn btn-dark mt-2">View Products</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 text-center p-3 border-0 shadow-sm">
+            <div class="card-body">
+                <div class="fs-1 mb-3">&#128663;</div>
+                <h5 class="card-title">Expert Services</h5>
+                <p class="card-text text-muted">From oil changes to full engine repairs, our certified technicians have you covered.</p>
+                <a asp-page="/Services/Index" class="btn btn-dark mt-2">View Services</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 text-center p-3 border-0 shadow-sm">
+            <div class="card-body">
+                <div class="fs-1 mb-3">&#128100;</div>
+                <h5 class="card-title">Customer Portal</h5>
+                <p class="card-text text-muted">Log in to view your order history and booked service appointments all in one place.</p>
+                <a asp-page="/Login" class="btn btn-dark mt-2">Login</a>
+            </div>
+        </div>
+    </div>
 </div>

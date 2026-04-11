@@ -1,0 +1,35 @@
+@page "{id:int}"
+@model Assignment_1.Pages.Services.DeleteModel
+@{
+    ViewData["Title"] = "Delete Service";
+}
+
+<h2>Delete Service</h2>
+<hr />
+
+<div class="alert alert-warning">
+    <strong>Are you sure you want to delete this service?</strong> This action cannot be undone.
+</div>
+
+<div class="card mb-4" style="max-width: 500px;">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Service.Name</h5>
+        <p class="card-text text-muted">@Model.Service.Description</p>
+        <dl class="row mb-0">
+            <dt class="col-sm-5">Category</dt>
+            <dd class="col-sm-7">@Model.Service.Category</dd>
+            <dt class="col-sm-5">Price</dt>
+            <dd class="col-sm-7">@Model.Service.Price.ToString("C")</dd>
+            <dt class="col-sm-5">Duration</dt>
+            <dd class="col-sm-7">@Model.Service.DurationHours hrs</dd>
+        </dl>
+    </div>
+</div>
+
+<form method="post">
+    <input type="hidden" asp-for="Service.Id" />
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a asp-page="Index" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>

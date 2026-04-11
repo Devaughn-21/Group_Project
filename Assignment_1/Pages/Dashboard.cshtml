@@ -1,0 +1,91 @@
+@page
+@model Assignment_1.Pages.DashboardModel
+@{
+    ViewData["Title"] = "My Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2>Welcome back, @Model.CustomerName!</h2>
+        <p class="text-muted mb-0">Here's a summary of your orders and bookings.</p>
+    </div>
+    <form method="post" asp-page-handler="Logout">
+        <button type="submit" class="btn btn-outline-dark">Logout</button>
+    </form>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">My Product Orders</h5>
+            </div>
+            <div class="card-body">
+                @if (!Model.Orders.Any())
+                {
+                    <p class="text-muted">You have no product orders yet.</p>
+                    <a asp-page="/Products/Index" class="btn btn-sm btn-outline-dark">Browse Products</a>
+                }
+                else
+                {
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Qty</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var order in Model.Orders)
+                            {
+                                <tr>
+                                    <td>@(Model.ProductNames.GetValueOrDefault(order.ProductId, "Unknown"))</td>
+                                    <td>@order.Quantity</td>
+                                    <td>@order.OrderDate.ToString("MMM d, yyyy")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">My Service Bookings</h5>
+            </div>
+            <div class="card-body">
+                @if (!Model.Bookings.Any())
+                {
+                    <p class="text-muted">You have no service bookings yet.</p>
+                    <a asp-page="/Services/Index" class="btn btn-sm btn-outline-dark">Browse Services</a>
+                }
+                else
+                {
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Service</th>
+                                <th>Appointment</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var booking in Model.Bookings)
+                            {
+                                <tr>
+                                    <td>@(Model.ServiceNames.GetValueOrDefault(booking.ServiceId, "Unknown"))</td>
+                                    <td>@booking.AppointmentDate.ToString("MMM d, yyyy")</td>
+                                    <td>@booking.Notes</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+    </div>
+</div>
