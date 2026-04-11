@@ -1,6 +1,7 @@
 # MD Auto Shop — How It Works (For Dummies)
 
 
+
 This document explains how the web app is built, what each part does, and where to find it in the project. Written so that if someone asks you a question during a demo or review, you know exactly where to point.
 
 ---
